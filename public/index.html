@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🧟 Notes & Memories Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Thunder Flash & Strike -->
+<div id="thunder"></div>
+<div id="strike">⚡</div>
+
+<!-- Zombie graveyard bottom -->
+<div class="graveyard">
+    <div class="zombie">🧟</div>
+    <div class="zombie" style="left:25%;">🧟‍♂️</div>
+    <div class="zombie" style="left:70%;">🧟‍♀️</div>
+</div>
+
+<h1>🧟 Notes & Memories Vault</h1>
+
+<!-- LOGIN -->
+<h2>Login</h2>
+<input type="email" id="emailInput" placeholder="Enter your email">
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button onclick="login()">Submit</button>
+
+<!-- OPTIONS -->
+<div id="options" class="hidden">
+    <h2>Welcome!</h2>
+    <button onclick="showNoteSection()">Write a Note</button>
+    <button onclick="showPhotoSection()">Store a Photo</button>
+    <button onclick="loadStored()">Refresh</button>
+</div>
+
+<!-- NOTE SECTION -->
+<div id="noteSection" class="hidden">
+    <h3>Write or Edit Note</h3>
+    <textarea id="noteArea"></textarea><br>
+    <button onclick="saveNote()">Save Note</button>
+</div>
+
+<!-- PHOTO SECTION -->
+<div id="photoSection" class="hidden">
+    <h3>Upload Photo</h3>
+    <input type="file" id="photoInput" accept="image/*"><br><br>
+    <button onclick="savePhoto()">Save Photo</button>
+</div>
+
+<!-- DISPLAY -->
+<div id="display" class="hidden">
+    <h3>Your Notes</h3>
+    <div id="noteList"></div>
+
+    <h3>Your Saved Photo</h3>
+    <img id="storedImage" width="250"/>
+</div>
+
+<!-- EDIT POPUP -->
+<div id="editPopup">
+    <h3>Edit Note</h3>
+    <textarea id="editText"></textarea><br>
+    <button onclick="saveEditedNote()">Save Changes</button>
+    <button onclick="closeEdit()">Cancel</button>
+</div>
+
+<script>
+let currentEmail = "";
+let currentPassword = "";
+let editIndex = -1;
+
+function login() {
+    currentEmail = document.getElementById("emailInput").value.trim();
+    currentPassword = document.getElementById("passwordInput").value.trim();
+
+    if (!currentEmail || !currentPassword) {
+        alert("Enter both email & password!");
+        return;
+    }
+
+    let savedPass = localStorage.getItem(currentEmail + "_password");
+    if (!savedPass) {
+        localStorage.setItem(currentEmail + "_password", currentPassword);
+        alert("Account Created!");
+    } else if (savedPass !== currentPassword) {
+        alert("Wrong Password!");
+        return;
+    }
+
+    document.getElementById("options").classList.remove("hidden");
+    document.getElementById("display").classList.remove("hidden");
+    loadStored();
+}
+
+function showNoteSection() {
+    document.getElementById("noteSection").classList.remove("hidden");
+    document.getElementById("photoSection").classList.add("hidden");
+}
+
+function showPhotoSection() {
+    document.getElementById("photoSection").classList.remove("hidden");
+    document.getElementById("noteSection").classList.add("hidden");
+}
+
+function saveNote() {
+    let text = document.getElementById("noteArea").value.trim();
+    if (!text) return alert("Cannot save empty note!");
+
+    let notes = JSON.parse(localStorage.getItem(currentEmail + "_notes") || "[]");
+    notes.push(text);
+    localStorage.setItem(currentEmail + "_notes", JSON.stringify(notes));
+
+    document.getElementById("noteArea").value = "";
+    loadStored();
+}
+
+function deleteNote(i) {
+    let notes = JSON.parse(localStorage.getItem(currentEmail + "_notes") || "[]");
+    notes.splice(i, 1);
+    localStorage.setItem(currentEmail + "_notes", JSON.stringify(notes));
+    loadStored();
+}
+
+function editNote(i) {
+    editIndex = i;
+    let notes = JSON.parse(localStorage.getItem(currentEmail + "_notes") || "[]");
+    document.getElementById("editText").value = notes[i];
+    document.getElementById("editPopup").style.display = "block";
+}
+
+function closeEdit() {
+    document.getElementById("editPopup").style.display = "none";
+}
+
+function saveEditedNote() {
+    let notes = JSON.parse(localStorage.getItem(currentEmail + "_notes") || "[]");
+    notes[editIndex] = document.getElementById("editText").value;
+    localStorage.setItem(currentEmail + "_notes", JSON.stringify(notes));
+    document.getElementById("editPopup").style.display = "none";
+    loadStored();
+}
+
+function savePhoto() {
+    let file = document.getElementById("photoInput").files[0];
+    if (!file) return alert("Select a photo!");
+    let reader = new FileReader();
+    reader.onload = function () {
+        localStorage.setItem(currentEmail + "_photo", reader.result);
+        loadStored();
+    };
+    reader.readAsDataURL(file);
+}
+
+function loadStored() {
+    let list = document.getElementById("noteList");
+    let notes = JSON.parse(localStorage.getItem(currentEmail + "_notes") || "[]");
+    list.innerHTML = "";
+
+    notes.forEach((note, i) => {
+        list.innerHTML += `
+        <div>
+            <p>${note}</p>
+            <button onclick="editNote(${i})">Edit</button>
+            <button onclick="deleteNote(${i})">Delete</button>
+        </div>`;
+    });
+
+    document.getElementById("storedImage").src = localStorage.getItem(currentEmail + "_photo") || "";
+}
+</script>
+
+</body>
+</html>

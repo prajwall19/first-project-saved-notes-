@@ -1,0 +1,120 @@
+body {
+    font-family: "Creepster", sans-serif;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    background: linear-gradient(to bottom, #000000, #1a0000, #000000);
+    color: #00fff2;
+    min-height: 100vh;
+}
+
+/* Input and Buttons */
+input, textarea, button {
+    padding: 12px;
+    width: 300px;
+    margin: 10px auto;
+    border-radius: 10px;
+    border: none;
+}
+button {
+    background: #00fff2;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00fff2;
+}
+
+/* Notes */
+#noteList div {
+    background: rgba(0,255,200,0.15);
+    border: 2px solid #00fff2;
+    padding: 15px;
+    width: 75%;
+    margin: 10px auto;
+    border-radius: 12px;
+    color: #fff;
+}
+
+/* Photo */
+#storedImage {
+    margin-top: 10px;
+    border-radius: 12px;
+    box-shadow: 0 0 30px #00fff2;
+}
+
+/* Popup Edit */
+#editPopup {
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: black;
+    color: #00fff2;
+    width: 350px;
+    padding: 25px;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 0 40px #00fff2;
+}
+
+/* Thunder Flash */
+#thunder {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    animation: flash 6s infinite;
+    z-index: 50;
+}
+@keyframes flash {
+    0%, 75%, 100% {opacity: 0;}
+    80% {opacity: 0.8;}
+    83% {opacity: 0;}
+}
+
+/* Thunder Strike Bolt */
+#strike {
+    position: fixed;
+    font-size: 150px;
+    color: yellow;
+    opacity: 0;
+    top: 10%;
+    left: 45%;
+    transform: rotate(5deg);
+    animation: strikeAnim 6s infinite;
+    z-index: 60;
+}
+@keyframes strikeAnim {
+    0%, 75%, 100% {opacity: 0; transform: scale(0.5);}
+    80% {opacity: 1; transform: scale(1.3);}
+    83% {opacity: 0; transform: scale(0.5);}
+}
+
+/* ZOMBIE BOTTOM */
+.graveyard {
+    position: fixed;
+    width: 100%;
+    height: 120px;
+    bottom: 0;
+    background: #111;
+    border-top: 3px solid #00fff2;
+}
+.zombie {
+    position: absolute;
+    bottom: 10px;
+    font-size: 60px;
+    animation: rise 4s infinite;
+}
+@keyframes rise {
+    0% {transform: translateY(30px);}
+    50% {transform: translateY(-10px);}
+    100% {transform: translateY(30px);}
+}
+
+.hidden {display:none;}
+h1, h2, h3 { text-shadow: 0 0 20px #00fff2; }
